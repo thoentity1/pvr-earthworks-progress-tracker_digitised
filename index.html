@@ -6,12 +6,12 @@
 /* Project management layer */
 .hubtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.hubgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.projectcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 2px 8px #19334a0a}.projectcard h3{margin:0 0 5px;color:var(--navy)}.subrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.subrow small{display:block;color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.formgrid input,.formgrid select,.formgrid textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;font:inherit}.formgrid label{font-size:12px;color:var(--muted)}.formgrid label input,.formgrid label select{display:block;margin-top:4px}.hub-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pill{display:inline-block;background:#e7f6f4;color:#126d69;border-radius:20px;padding:3px 9px;font-size:11px}.appbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#eaf1f5;padding:10px 13px;border-radius:8px;margin-bottom:12px}.appbar strong{color:var(--navy)}
 </style></head><body>
-<header><div class="header-copy"><div class="brand">PVR SURVEYORS</div><div class="title">PVR Earthworks Pro</div><div class="subtitle">Project management · Excel design quantities · Construction progress and reporting</div></div><img src="images/pvr-logo1.jpg"
+<header><div class="header-copy"><div class="brand">PVR SURVEYORS</div><div class="title">PVR Earthworks Pro</div><div class="subtitle"></div></div><img src="images/pvr-logo1.jpg"
      alt="images/pvr-logo1.jpg"
      class="images/pvr-logo1.jpg"></header>
 <main class="wrap">
 <section id="projectHub">
- <div class="hubtop"><div><h2 style="margin:0;color:var(--navy)">Project Management</h2><div class="status">Projects and tracker data are stored locally on this computer. Keep this browser profile available when using the application.</div></div><span class="pill">OFFLINE · LOCAL STORAGE</span></div>
+ <div class="hubtop"><div><h2 style="margin:0;color:var(--navy)">Project Management</h2><div class="</div></div><span class="pill"></span></div>
  <section class="panel"><h2>Register Main Project</h2><form id="projectForm"><div class="formgrid">
  <label>Project name *<input id="prName" required placeholder="e.g. PVR Earthworks"></label>
  <label>Project reference *<input id="prRef" required placeholder="e.g. PVR-2026-001"></label>
@@ -21,7 +21,7 @@
  <label>Status<select id="prStatus"><option>Active</option><option>On Hold</option><option>Completed</option></select></label>
  </div><div class="hub-actions"><button class="primary" type="submit">Register Project</button><button type="button" id="projectFileOpen">Open Project File</button></div></form></section>
  <section class="panel"><h2>Registered Projects & Sub-Projects</h2><div id="projectList" class="hubgrid"><p class="status">Loading local projects…</p></div></section>
- <section class="panel"><h2>Project & Sub-Project Reports</h2><p class="status">Live summaries are calculated from each locally saved sub-project tracker. A tracker that has not yet been opened is shown as not started.</p><div class="hub-actions"><button id="reportRefresh">Refresh Reports</button><button id="reportExport">Export Project Report CSV</button></div><div class="tablewrap"><table class="summarytable" id="projectReportTable"><thead><tr><th>Main Project</th><th>Project Ref</th><th>Sub-Project</th><th>Sub-Project Ref</th><th>Status</th><th>Design Quantity</th><th>Completed Quantity</th><th>Outstanding Quantity</th><th>Progress</th></tr></thead><tbody><tr><td colspan="9">Loading reports…</td></tr></tbody></table></div></section>
+ <section class="panel"><h2>Project & Sub-Project Reports</h2><p class="status"></p><div class="hub-actions"><button id="reportRefresh">Refresh Reports</button><button id="reportExport">Export Project Report CSV</button></div><div class="tablewrap"><table class="summarytable" id="projectReportTable"><thead><tr><th>Main Project</th><th>Project Ref</th><th>Sub-Project</th><th>Sub-Project Ref</th><th>Status</th><th>Design Quantity</th><th>Completed Quantity</th><th>Outstanding Quantity</th><th>Progress</th></tr></thead><tbody><tr><td colspan="9">Loading reports…</td></tr></tbody></table></div></section>
  <section class="panel"><h2>Register Sub-Project</h2><form id="subForm"><div class="formgrid">
  <label>Main project *<select id="subParent" required></select></label><label>Sub-project name *<input id="subName" required placeholder="e.g. Rural 2"></label><label>Sub-project reference<input id="subRef" placeholder="e.g. PVR-RURAL-2"></label>
  <label>Description<input id="subDesc" placeholder="Optional description"></label>
@@ -46,10 +46,10 @@
 <button type="button" class="primary" id="quantitiesExcelDownload">Download Design Excel</button>
 <button type="button" id="quantitiesExcelUpload">Upload Updated Excel</button>
 <button type="button" id="quantitiesExcelHistory">Import History</button>
-<span class="status" id="quantitiesXlsxStatus">Download the workbook, update the Design Quantities worksheet, then upload it here. Other worksheets and unrelated records are preserved.</span>
+<span class="status" id="quantitiesXlsxStatus"></span>
 </div><div class="filters"><input id="qSearch" placeholder="Search activity…"><select id="qSide"><option value="">All sides</option><option>Left</option><option>Right</option><option>Full Width</option></select><select id="qChain"><option value="">All chainages</option></select><span class="status">Design quantity cells are editable. Changes recalculate progress.</span></div><div class="tablewrap"><table id="quantityTable"></table></div></section>
 <section id="summaryView" class="panel hidden"><h2>Rural 1 Qty's – Calculated Activity Summary</h2><div class="hub-actions" style="margin:8px 0 14px"><button type="button" class="primary" id="exportProgressDesignPdf">Export Progress Design Quantities &amp; Activity Summary PDF</button><span class="status">A3 landscape · chainages continue across pages · activity rows repeat on every page</span></div><div class="tablewrap"><table class="summarytable" id="summaryTable"></table></div></section>
-<footer>PVR EARTHWORKS PRO · Developed by The Entity Solutions · Standalone browser application. Progress and quantity edits are saved in this browser. Download a backup regularly.</footer></div></main>
+<footer>PVR EARTHWORKS PRO · Digitized by The Entity Solutions · </footer></div></main>
 <input id="xlsxFileInput" type="file" accept=".xlsx,.xls,.xlsm" hidden>
 <section id="xlsxPreview" class="panel hidden" style="position:fixed;z-index:1000;left:5%;right:5%;top:8%;max-height:84vh;overflow:auto;box-shadow:0 12px 40px #10263d55">
 <h2>Review Excel Import</h2><div id="xlsxPreviewBody"></div>
